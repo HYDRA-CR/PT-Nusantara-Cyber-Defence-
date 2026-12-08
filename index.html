@@ -254,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
      <div><dt>Alamat</dt><dd>Tasikmalaya, Jawa Barat, Indonesia</dd></div>
      <div><dt>Jam Operasional</dt><dd>Senin – Minggu, 24 Jam<small>Layanan Respons &amp; Konsultasi</small></dd></div>
     </dl>
-    <a class="btn btn-primary" data-wa href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener">Chat via WhatsApp Business</a>
+    <a class="btn btn-primary" data-wa href="https://wa.me/6285861380674" target="_blank" rel="noopener">Chat via WhatsApp Business</a>
    </div>
    <div class="panel">
     <form id="waForm">
@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
      </label>
      <label>Keterangan tambahan (opsional)<textarea name="pesan"></textarea></label>
      <button class="btn btn-primary" type="submit">Kirim ke WhatsApp</button>
-     <p class="note">Data Anda hanya dipakai untuk menyusun pesan WhatsApp dan tidak disimpan oleh situs ini.</p>
+     <p class="note">Data formulir diteruskan ke sistem layanan kami dan WhatsApp Business untuk tindak lanjut konsultasi.</p>
     </form>
    </div>
   </div>
@@ -340,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
 </div>
 
 <script type="module">
-/* ========== KONFIGURASI FIREBASE (ISI DENGAN DATA PROYEK ANDA) ========== */
+/* ========== KONFIGURASI FIREBASE ========== */
 const firebaseConfig = {
   apiKey: "AIzaSyDPz9vOJ2dV5uC5Kgs2G0iBysoxlAj1vMA",
   authDomain: "pt-nusantara-cyber-defence.firebaseapp.com",
@@ -350,7 +350,7 @@ const firebaseConfig = {
   messagingSenderId: "412231297914",
   appId: "1:412231297914:web:23919a7ce0e7daac6544c3"
 };
-/* ======================================================================= */
+/* ========================================== */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, push, update, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
@@ -376,8 +376,7 @@ try {
 </script>
 <script>
 (function(){
- // GANTI NOMOR WHATSAPP DI SINI (format internasional tanpa + atau 0, contoh: 6281234567890)
- var WA_NUMBER = "628XXXXXXXXXX";
+ var WA_NUMBER = "6285861380674";
  var base = "https://wa.me/" + WA_NUMBER;
  var greet = encodeURIComponent("Halo PT Nusantara Cyber Defense, saya ingin berkonsultasi mengenai keamanan siber.");
  document.querySelectorAll("[data-wa]").forEach(function(a){a.href = base + "?text=" + greet;});
@@ -402,10 +401,10 @@ try {
    (data.pesan ? "Keterangan: " + data.pesan + "\n" : "") +
    "\nTerima kasih.";
   var url = base + "?text=" + encodeURIComponent(msg);
-  var win = window.open("", "_blank"); // dibuka sinkron agar tidak diblokir browser
+  var win = window.open("", "_blank");
   btn.disabled = true; btn.textContent = "Menyimpan...";
   try { await Promise.race([window.NCD_saveInquiry(data), new Promise(function(_,rej){setTimeout(rej,6000);})]); }
-  catch(err){ console.warn("Inquiry tidak tersimpan:", err); } // WhatsApp tetap dibuka
+  catch(err){ console.warn("Inquiry tidak tersimpan:", err); }
   btn.disabled = false; btn.textContent = "Kirim ke WhatsApp";
   if (win) { win.location.href = url; } else { window.location.href = url; }
   form.reset();
