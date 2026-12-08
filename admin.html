@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin | PT Nusantara Cyber Defense</title>
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070A10;--slate:#0D131F;--cyan:#38BDF8;--silver:#CBD5E1;--text:#F8FAFC;--muted:#94A3B8;--line:rgba(203,213,225,.12);--red:#F87171;--green:#4ADE80;--amber:#FBBF24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+[hidden]{display:none!important}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid transparent;font:600 .88rem inherit;font-family:inherit;cursor:pointer;background:var(--cyan);color:#04121C}
+.btn:hover{background:#7DD3FC}.btn:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:none;border-color:rgba(203,213,225,.28);color:var(--text)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+input,select{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:rgba(7,10,16,.8);color:var(--text);font:inherit;font-size:.92rem}
+input:focus,select:focus{outline:none;border-color:var(--cyan)}
+select option{background:var(--slate)}
+/* Login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 50% at 50% 0,rgba(56,189,248,.12),transparent),var(--bg)}
+.box{width:100%;max-width:400px;padding:34px;border-radius:14px;background:rgba(13,19,31,.7);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.box img{width:56px;height:56px;border-radius:12px;margin-bottom:18px;border:1px solid var(--line)}
+.box h1{font-size:1.3rem;margin-bottom:4px}
+.box p.sub{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+form{display:grid;gap:14px}
+label{font-size:.8rem;color:var(--silver);display:grid;gap:6px}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em}
+/* Dashboard */
+header{position:sticky;top:0;z-index:5;background:rgba(7,10,16,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.brand img{width:34px;height:34px;border-radius:8px}
+.who{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.8rem}
+main{max-width:1200px;margin:0 auto;padding:36px 24px 72px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.stat{padding:24px;border-radius:12px;border:1px solid var(--line);background:rgba(13,19,31,.6)}
+.stat .l{font:500 .72rem 'JetBrains Mono',monospace;color:var(--cyan)}
+.stat .v{font-size:2.2rem;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+h2{font-size:1.1rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.live{font:500 .7rem 'JetBrains Mono',monospace;color:var(--green)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:rgba(13,19,31,.6)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:860px}
+th{text-align:left;font:500 .72rem 'JetBrains Mono',monospace;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);margin-top:2px}
+td .msg{max-width:260px;color:var(--silver)}
+td select{width:auto;padding:7px 10px;font-size:.82rem}
+td select.Baru{color:var(--cyan)}td select.Ditindaklanjuti{color:var(--amber)}td select.Selesai{color:var(--green)}
+.del{background:none;border:1px solid rgba(248,113,113,.4);color:var(--red);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:.8rem}
+.del:hover{background:rgba(248,113,113,.1)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.who span{display:none}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+ <div class="box">
+  <img src="assets/logo.webp" alt="Logo">
+  <h1>Login Admin</h1>
+  <p class="sub">Panel monitoring PT Nusantara Cyber Defense</p>
+  <form id="loginForm">
+   <label>Email<input type="email" id="email" required autocomplete="username"></label>
+   <label>Kata sandi<input type="password" id="pass" required autocomplete="current-password"></label>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn" type="submit" id="loginBtn">Masuk</button>
+  </form>
+ </div>
+</section>
+
+<div id="app" hidden>
+ <header><div class="bar">
+  <div class="brand"><img src="assets/logo.webp" alt=""><span>Panel Admin</span></div>
+  <div class="who"><span id="me"></span><button class="btn ghost" id="logout">Keluar</button></div>
+ </div></header>
+ <main>
+  <div class="stats">
+   <div class="stat"><div class="l">TOTAL KUNJUNGAN</div><div class="v" id="sVisits">0</div></div>
+   <div class="stat"><div class="l">TOTAL PENGAJUAN</div><div class="v" id="sTotal">0</div></div>
+   <div class="stat"><div class="l">PENGAJUAN BARU</div><div class="v" id="sNew">0</div></div>
+  </div>
+  <h2>Pengajuan Konsultasi <span class="live">● real-time</span></h2>
+  <div class="tbl">
+   <table>
+    <thead><tr><th>Waktu</th><th>Kontak</th><th>Perusahaan</th><th>Layanan &amp; Pesan</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+   <p class="empty" id="empty" hidden>Belum ada pengajuan masuk.</p>
+  </div>
+ </main>
+</div>
+
+<script type="module">
+/* ========== KONFIGURASI FIREBASE (ISI DENGAN DATA PROYEK ANDA) ========== */
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY_ANDA",
+  authDomain: "pt-nusantara-cyber-defence.firebaseapp.com",
+  databaseURL: "https://pt-nusantara-cyber-defence-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "pt-nusantara-cyber-defence",
+  appId: "ISI_APP_ID_ANDA"
+};
+/* ======================================================================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
+const $ = id => document.getElementById(id);
+const STATUS = ["Baru", "Ditindaklanjuti", "Selesai"];
+let unsubs = [];
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("err").textContent = ""; $("loginBtn").disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value); }
+  catch (er) { $("err").textContent = "Login gagal. Periksa email dan kata sandi Anda."; }
+  $("loginBtn").disabled = false;
+});
+$("logout").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, user => {
+  unsubs.forEach(u => u()); unsubs = [];
+  $("login").hidden = !!user; $("app").hidden = !user;
+  if (!user) return;
+  $("me").textContent = user.email;
+
+  unsubs.push(onValue(ref(db, "analytics/visits"), s => { $("sVisits").textContent = (s.val() || 0).toLocaleString("id-ID"); },
+    () => { $("sVisits").textContent = "–"; }));
+
+  unsubs.push(onValue(ref(db, "inquiries"), s => {
+    const items = [];
+    s.forEach(c => { items.push({ id: c.key, ...c.val() }); });
+    items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    $("sTotal").textContent = items.length;
+    $("sNew").textContent = items.filter(i => (i.status || "Baru") === "Baru").length;
+    render(items);
+  }, () => {
+    $("rows").innerHTML = ""; $("empty").hidden = false;
+    $("empty").textContent = "Akses ditolak. Pastikan akun ini terdaftar sebagai admin pada Rules database.";
+  }));
+});
+
+function td(content, cls) {
+  const c = document.createElement("td");
+  if (cls) c.className = cls;
+  if (content instanceof Node) c.appendChild(content); else c.textContent = content;
+  return c;
+}
+function two(a, b) {
+  const f = document.createDocumentFragment();
+  f.append(document.createTextNode(a || "-"));
+  const s = document.createElement("small"); s.textContent = b || ""; f.append(s);
+  return f;
+}
+
+function render(items) {
+  const tb = $("rows"); tb.innerHTML = "";
+  $("empty").hidden = items.length > 0;
+  if (!items.length) $("empty").textContent = "Belum ada pengajuan masuk.";
+  items.forEach(i => {
+    const tr = document.createElement("tr");
+    const when = i.timestamp ? new Date(i.timestamp).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "-";
+    tr.append(td(when, "mono"));
+    tr.append(td(two(i.nama, i.email)));
+    tr.append(td(i.perusahaan || "-"));
+    const lm = document.createElement("div");
+    lm.append(two(i.layanan, ""));
+    if (i.pesan) { const m = document.createElement("div"); m.className = "msg"; m.textContent = i.pesan; lm.append(m); }
+    tr.append(td(lm));
+
+    const sel = document.createElement("select");
+    sel.className = i.status || "Baru";
+    STATUS.forEach(st => { const o = document.createElement("option"); o.value = o.textContent = st; if (st === (i.status || "Baru")) o.selected = true; sel.append(o); });
+    sel.setAttribute("aria-label", "Status pengajuan " + (i.nama || ""));
+    sel.addEventListener("change", () => update(ref(db, "inquiries/" + i.id), { status: sel.value }).catch(() => alert("Gagal memperbarui status.")));
+    tr.append(td(sel));
+
+    const del = document.createElement("button");
+    del.className = "del"; del.textContent = "Hapus";
+    del.addEventListener("click", () => {
+      if (confirm("Hapus pengajuan dari " + (i.nama || "pengunjung") + "? Tindakan ini tidak dapat dibatalkan."))
+        remove(ref(db, "inquiries/" + i.id)).catch(() => alert("Gagal menghapus data."));
+    });
+    tr.append(td(del));
+    tb.append(tr);
+  });
+}
+</script>
+</body>
+</html>
