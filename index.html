@@ -9,9 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="PT Nusantara Cyber Defense | Keamanan Siber Enterprise">
 <meta property="og:description" content="Audit keamanan sistem informasi, mitigasi risiko siber, dan edukasi literasi digital berbasis standar industri.">
-<meta property="og:image" content="assets/banner.png">
+<meta property="og:image" content="https://nusantara-five-beta.vercel.app/banner.png">
 <meta property="og:locale" content="id_ID">
-<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="icon" href="logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(7,10,16,.8);backdrop-filter
 .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:8px;cursor:pointer;font-size:1.2rem}
 
 /* Hero */
-.hero{position:relative;padding:112px 0 120px;overflow:hidden;background:linear-gradient(90deg,var(--bg) 8%,rgba(7,10,16,.72) 55%,rgba(7,10,16,.35)),linear-gradient(180deg,rgba(7,10,16,.35),var(--bg) 98%),url('assets/banner.png') center/cover no-repeat}
+.hero{position:relative;padding:112px 0 120px;overflow:hidden;background:linear-gradient(90deg,var(--bg) 8%,rgba(7,10,16,.72) 55%,rgba(7,10,16,.35)),linear-gradient(180deg,rgba(7,10,16,.35),var(--bg) 98%),url('banner.png') center/cover no-repeat}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.07);padding:7px 14px;border-radius:999px;margin-bottom:26px}
 .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;max-width:17ch}
@@ -136,20 +136,39 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}.panel{padding:24px}.brand span{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+body{overflow-x:hidden}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--cyan);color:#04121C;padding:8px 14px;border-radius:6px;z-index:200}
+.skip:focus{left:12px}
+.btn:active{transform:scale(.98)}
+.note.ok{color:#4ADE80}.note.warn{color:#FBBF24}
+.menu .m-cta{display:none}
+.menu .btn-primary{color:#04121C}
+.hero{background-position:center,center,70% center}
+.card,.pillar,.panel{min-width:0}
+.cta-row .btn{min-width:170px}
+@media(max-width:900px){.menu .m-cta{display:block;padding-top:14px}.menu .m-cta .btn{width:100%}.cta-row .btn{flex:1 1 100%}.hero h1{max-width:none}h2{max-width:none}}
+@media(max-width:520px){.wrap{padding:0 18px}section{padding:60px 0}.card{padding:24px}.btn{padding:13px 20px}}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px}
+.info a:not(.btn){color:var(--cyan)}
+.info a:not(.btn):hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<a class="skip" href="#tentang">Lewati ke konten</a>
 
 <nav aria-label="Navigasi utama">
  <div class="wrap nav-in">
-  <a href="#beranda" class="brand"><img src="assets/logo.webp" alt="Logo PT Nusantara Cyber Defense" width="38" height="38"><span>PT Nusantara Cyber Defense</span></a>
+  <a href="#beranda" class="brand"><img src="logo.webp" alt="Logo PT Nusantara Cyber Defense" width="38" height="38"><span>PT Nusantara Cyber Defense</span></a>
   <ul class="menu" id="menu">
    <li><a href="#tentang">Tentang Kami</a></li>
    <li><a href="#layanan">Layanan</a></li>
    <li><a href="#metodologi">Metodologi</a></li>
    <li><a href="#kontak">Kepatuhan &amp; Privasi</a></li>
+   <li class="m-cta"><a class="btn btn-primary" data-wa href="#kontak" target="_blank" rel="noopener">Konsultasi Keamanan</a></li>
   </ul>
-  <a class="btn btn-primary nav-cta" data-wa href="https://wa.me/6285861380674" target="_blank" rel="noopener">Konsultasi Keamanan</a>
+  <a class="btn btn-primary nav-cta" data-wa href="#kontak" target="_blank" rel="noopener">Konsultasi Keamanan</a>
   <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
  </div>
 </nav>
@@ -161,7 +180,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
    <h1>Melindungi Infrastruktur Digital &amp; Aset Data Perusahaan di Era Ancaman Siber Modern.</h1>
    <p>PT Nusantara Cyber Defense menghadirkan layanan audit keamanan sistem informasi, mitigasi risiko siber, dan edukasi literasi digital berbasis standar industri.</p>
    <div class="cta-row">
-    <a class="btn btn-primary" data-wa href="https://wa.me/6285861380674" target="_blank" rel="noopener">Hubungi Tim Kami</a>
+    <a class="btn btn-primary" data-wa href="#kontak" target="_blank" rel="noopener">Hubungi Tim Kami</a>
     <a class="btn btn-ghost" href="#layanan">Eksplorasi Layanan</a>
    </div>
   </div>
@@ -253,11 +272,14 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
      <div><dt>Entitas</dt><dd>PT Nusantara Cyber Defense</dd></div>
      <div><dt>Alamat</dt><dd>Tasikmalaya, Jawa Barat, Indonesia</dd></div>
      <div><dt>Jam Operasional</dt><dd>Senin – Minggu, 24 Jam<small>Layanan Respons &amp; Konsultasi</small></dd></div>
+     <div><dt>WhatsApp</dt><dd><a href="#kontak" data-wa data-wa-text target="_blank" rel="noopener">Hubungi via WhatsApp</a></dd></div>
+     <div><dt>Email</dt><dd><a href="#kontak" data-mail data-mail-text>Kirim email</a></dd></div>
     </dl>
-    <a class="btn btn-primary" data-wa href="https://wa.me/6285861380674" target="_blank" rel="noopener">Chat via WhatsApp Business</a>
+    <div class="btnrow"><a class="btn btn-primary" data-wa href="#kontak" target="_blank" rel="noopener">Chat via WhatsApp Business</a><a class="btn btn-ghost" href="#kontak" data-mail>Kirim Email</a></div>
    </div>
    <div class="panel">
     <form id="waForm">
+     <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
      <label>Nama<input type="text" name="nama" required autocomplete="name"></label>
      <label>Perusahaan<input type="text" name="perusahaan" required autocomplete="organization"></label>
      <label>Email<input type="email" name="email" required autocomplete="email"></label>
@@ -273,7 +295,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
      </label>
      <label>Keterangan tambahan (opsional)<textarea name="pesan"></textarea></label>
      <button class="btn btn-primary" type="submit">Kirim ke WhatsApp</button>
-     <p class="note">Data formulir diteruskan ke sistem layanan kami dan WhatsApp Business untuk tindak lanjut konsultasi.</p>
+     <p class="note" id="formStatus" role="status" aria-live="polite"></p>
+     <p class="note">Data Anda dikirim ke tim kami melalui kanal internal yang terlindungi, hanya untuk menindaklanjuti permintaan konsultasi.</p>
     </form>
    </div>
   </div>
@@ -301,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
    <h4>2. Tujuan Penggunaan</h4>
    <ul><li>Menanggapi permintaan konsultasi dan penawaran layanan.</li><li>Berkomunikasi mengenai proyek atau layanan yang sedang berjalan.</li><li>Memenuhi kewajiban hukum yang berlaku.</li></ul>
    <h4>3. Pengungkapan kepada Pihak Ketiga</h4>
-   <p>Kami tidak menjual atau menyewakan data pribadi Anda. Data dapat dibagikan hanya kepada penyedia layanan yang membantu operasional kami (misalnya WhatsApp/Meta untuk komunikasi) atau jika diwajibkan oleh peraturan perundang-undangan.</p>
+   <p>Kami tidak menjual atau menyewakan data pribadi Anda. Data dapat dibagikan hanya kepada penyedia layanan yang membantu operasional kami (misalnya WhatsApp/Meta dan Telegram untuk komunikasi serta notifikasi internal) atau jika diwajibkan oleh peraturan perundang-undangan.</p>
    <h4>4. Keamanan Data</h4>
    <p>Kami menerapkan langkah teknis dan organisasi yang wajar untuk melindungi data dari akses, perubahan, atau pengungkapan yang tidak sah.</p>
    <h4>5. Penyimpanan</h4>
@@ -339,47 +362,18 @@ footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg)}
  </div>
 </div>
 
-<script type="module">
-/* ========== KONFIGURASI FIREBASE ========== */
-const firebaseConfig = {
-  apiKey: "AIzaSyDPz9vOJ2dV5uC5Kgs2G0iBysoxlAj1vMA",
-  authDomain: "pt-nusantara-cyber-defence.firebaseapp.com",
-  databaseURL: "https://pt-nusantara-cyber-defence-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "pt-nusantara-cyber-defence",
-  storageBucket: "pt-nusantara-cyber-defence.firebasestorage.app",
-  messagingSenderId: "412231297914",
-  appId: "1:412231297914:web:23919a7ce0e7daac6544c3"
-};
-/* ========================================== */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, push, update, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-
-// Simpan pengajuan konsultasi ke /inquiries
-window.NCD_saveInquiry = function (d) {
-  return push(ref(db, "inquiries"), {
-    nama: d.nama, perusahaan: d.perusahaan, email: d.email,
-    layanan: d.layanan, pesan: d.pesan || "",
-    status: "Baru", timestamp: serverTimestamp()
-  });
-};
-
-// Hitung kunjungan: sekali per sesi browser
-try {
-  if (!sessionStorage.getItem("ncd_visit")) {
-    sessionStorage.setItem("ncd_visit", "1");
-    update(ref(db, "analytics"), { visits: increment(1) }).catch(function(){});
-  }
-} catch (e) {}
-</script>
 <script>
 (function(){
- var WA_NUMBER = "6285861380674";
+ // Nomor WhatsApp admin (format internasional tanpa + atau 0)
+ var P = ["62","858","6138","0674"];
+ var WA_NUMBER = P.join("");
  var base = "https://wa.me/" + WA_NUMBER;
  var greet = encodeURIComponent("Halo PT Nusantara Cyber Defense, saya ingin berkonsultasi mengenai keamanan siber.");
  document.querySelectorAll("[data-wa]").forEach(function(a){a.href = base + "?text=" + greet;});
+ document.querySelectorAll("[data-wa-text]").forEach(function(a){a.textContent = "0" + P[1] + "-" + P[2] + "-" + P[3];});
+ var EM = ["nicholas.morningstar.sec", "gmail.com"].join("@");
+ document.querySelectorAll("[data-mail]").forEach(function(a){a.href = "mailto:" + EM;});
+ document.querySelectorAll("[data-mail-text]").forEach(function(a){a.textContent = EM;});
 
  var burger = document.getElementById("burger"), menu = document.getElementById("menu");
  burger.addEventListener("click", function(){
@@ -388,26 +382,29 @@ try {
  });
  menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click", function(){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");});});
 
+ try{ if(!sessionStorage.getItem("ncd_visit")){ sessionStorage.setItem("ncd_visit","1"); fetch("/api/handler?action=visit",{method:"POST",keepalive:true}).catch(function(){}); } }catch(e){}
+
  document.getElementById("waForm").addEventListener("submit", async function(e){
   e.preventDefault();
-  var form = e.target, btn = form.querySelector("button[type=submit]");
-  var f = new FormData(form);
-  var data = {nama:f.get("nama").trim(),perusahaan:f.get("perusahaan").trim(),email:f.get("email").trim(),layanan:f.get("layanan"),pesan:(f.get("pesan")||"").trim()};
-  var msg = "Halo PT Nusantara Cyber Defense,\n\nSaya ingin berkonsultasi:\n" +
-   "Nama: " + data.nama + "\n" +
-   "Perusahaan: " + data.perusahaan + "\n" +
-   "Email: " + data.email + "\n" +
-   "Kebutuhan Layanan: " + data.layanan + "\n" +
-   (data.pesan ? "Keterangan: " + data.pesan + "\n" : "") +
-   "\nTerima kasih.";
-  var url = base + "?text=" + encodeURIComponent(msg);
-  var win = window.open("", "_blank");
-  btn.disabled = true; btn.textContent = "Menyimpan...";
-  try { await Promise.race([window.NCD_saveInquiry(data), new Promise(function(_,rej){setTimeout(rej,6000);})]); }
-  catch(err){ console.warn("Inquiry tidak tersimpan:", err); }
-  btn.disabled = false; btn.textContent = "Kirim ke WhatsApp";
-  if (win) { win.location.href = url; } else { window.location.href = url; }
-  form.reset();
+  var form=e.target, btn=form.querySelector("button[type=submit]"), st=document.getElementById("formStatus");
+  var f=new FormData(form);
+  if(f.get("website")) return; // honeypot anti-spam
+  var data={nama:f.get("nama").trim(),perusahaan:f.get("perusahaan").trim(),email:f.get("email").trim(),layanan:f.get("layanan"),pesan:(f.get("pesan")||"").trim(),website:""};
+  var msg="Halo PT Nusantara Cyber Defense,\n\nSaya ingin berkonsultasi:\nNama: "+data.nama+"\nPerusahaan: "+data.perusahaan+"\nEmail: "+data.email+"\nKebutuhan Layanan: "+data.layanan+"\n"+(data.pesan?"Keterangan: "+data.pesan+"\n":"")+"\nTerima kasih.";
+  var url=base+"?text="+encodeURIComponent(msg);
+  var win=window.open("","_blank");
+  btn.disabled=true; btn.textContent="Mengirim..."; st.className="note"; st.textContent="";
+  var ok=false;
+  try{
+   var ctl=new AbortController(), t=setTimeout(function(){ctl.abort();},7000);
+   var r=await fetch("/api/handler?action=inquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:ctl.signal});
+   clearTimeout(t); ok=r.ok;
+  }catch(err){}
+  btn.disabled=false; btn.textContent="Kirim ke WhatsApp";
+  st.className="note "+(ok?"ok":"warn");
+  st.textContent=ok?"Permintaan diterima. Mengarahkan ke WhatsApp...":"Pengajuan tidak tercatat di sistem, tetapi pesan tetap dapat dikirim lewat WhatsApp.";
+  if(win){win.location.href=url;}else{window.location.href=url;}
+  if(ok) form.reset();
  });
 
  var lastFocus;
